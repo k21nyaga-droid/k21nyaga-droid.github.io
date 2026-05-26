@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Munene Nyaga — Finance & Strategy Professional</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #0d1b2a;
+    --navy-light: #162437;
+    --gold: #c9a84c;
+    --gold-light: #e8c97a;
+    --cream: #f5f0e8;
+    --cream-dark: #ede5d6;
+    --text: #1a1a1a;
+    --text-muted: #5a5a5a;
+    --white: #ffffff;
+    --serif: 'Playfair Display', Georgia, serif;
+    --sans: 'DM Sans', system-ui, sans-serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--sans);
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(13, 27, 42, 0.97);
+    backdrop-filter: blur(8px);
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 1rem 3rem;
+  }
+  .nav-logo {
+    font-family: var(--serif);
+    color: var(--gold);
+    font-size: 1.1rem;
+    letter-spacing: 0.02em;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--navy);
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 3rem 5rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 50%; height: 100%;
+    background: linear-gradient(135deg, transparent 0%, rgba(201,168,76,0.05) 100%);
+    pointer-events: none;
+  }
+  .hero-eyebrow {
+    color: var(--gold);
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+  .hero-name {
+    font-family: var(--serif);
+    color: var(--white);
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 900;
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.4s;
+  }
+  .hero-name span { color: var(--gold); }
+  .hero-title {
+    color: rgba(255,255,255,0.6);
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 300;
+    letter-spacing: 0.04em;
+    margin-bottom: 2.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.6s;
+  }
+  .hero-value {
+    max-width: 600px;
+    color: rgba(255,255,255,0.85);
+    font-size: 1.1rem;
+    line-height: 1.75;
+    border-left: 3px solid var(--gold);
+    padding-left: 1.5rem;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+  .hero-cta {
+    margin-top: 3rem;
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    opacity: 0; animation: fadeUp 0.6s ease forwards 1s;
+  }
+  .btn-primary {
+    background: var(--gold);
+    color: var(--navy);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    border: 1px solid rgba(255,255,255,0.3);
+    color: rgba(255,255,255,0.8);
+    padding: 0.9rem 2rem;
+    text-decoration: none;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    transition: border-color 0.2s, color 0.2s;
+    display: inline-block;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+  .hero-scroll {
+    position: absolute; bottom: 2.5rem; left: 3rem;
+    color: rgba(255,255,255,0.3);
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+  .hero-scroll::after {
+    content: '';
+    display: block; width: 60px; height: 1px;
+    background: rgba(255,255,255,0.2);
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 3rem; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    color: var(--gold);
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-weight: 500;
+    margin-bottom: 1rem;
+  }
+  .section-title {
+    font-family: var(--serif);
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 3rem;
+    color: var(--navy);
+  }
+  .divider {
+    width: 60px; height: 3px;
+    background: var(--gold);
+    margin-bottom: 3rem;
+  }
+
+  /* ABOUT */
+  #about { background: var(--white); max-width: 100%; padding: 6rem 0; }
+  #about .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+  .about-text p { color: var(--text-muted); margin-bottom: 1.25rem; font-size: 1.05rem; line-height: 1.8; }
+  .about-text p strong { color: var(--navy); font-weight: 500; }
+  .about-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-card {
+    background: var(--cream);
+    padding: 1.75rem;
+    border-left: 4px solid var(--gold);
+  }
+  .stat-number {
+    font-family: var(--serif);
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; color: var(--text-muted); margin-top: 0.4rem; }
+
+  /* SKILLS */
+  #skills { background: var(--cream); }
+  .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .skill-group {
+    background: var(--white);
+    padding: 2rem;
+    border-top: 3px solid var(--navy);
+  }
+  .skill-group h3 {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    color: var(--navy);
+    margin-bottom: 1.25rem;
+    font-weight: 700;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .skill-tag {
+    background: var(--cream);
+    color: var(--text-muted);
+    font-size: 0.8rem;
+    padding: 0.35rem 0.85rem;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+  .skill-tag.highlight {
+    background: var(--navy);
+    color: var(--gold);
+  }
+
+  /* EXPERIENCE */
+  #experience { background: var(--white); max-width: 100%; padding: 6rem 0; }
+  #experience .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  .timeline { position: relative; padding-left: 2rem; }
+  .timeline::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 1px; background: var(--cream-dark);
+  }
+  .timeline-item { position: relative; margin-bottom: 4rem; }
+  .timeline-dot {
+    position: absolute; left: -2.4rem; top: 0.35rem;
+    width: 12px; height: 12px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+  .timeline-meta {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 0.5rem; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .timeline-company {
+    font-size: 0.8rem;
+    color: var(--gold);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .timeline-period {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    background: var(--cream);
+    padding: 0.2rem 0.75rem;
+  }
+  .timeline-role {
+    font-family: var(--serif);
+    font-size: 1.4rem;
+    color: var(--navy);
+    font-weight: 700;
+    margin-bottom: 1rem;
+  }
+  .timeline-achievements { list-style: none; padding: 0; }
+  .timeline-achievements li {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    padding: 0.5rem 0;
+    padding-left: 1.25rem;
+    border-bottom: 1px solid var(--cream-dark);
+    position: relative;
+  }
+  .timeline-achievements li:last-child { border-bottom: none; }
+  .timeline-achievements li::before {
+    content: '';
+    position: absolute; left: 0; top: 1rem;
+    width: 6px; height: 1px; background: var(--gold);
+  }
+  .impact-tag {
+    display: inline-block;
+    background: rgba(201,168,76,0.15);
+    color: #8a6a1a;
+    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    font-weight: 500;
+    margin-left: 0.5rem;
+    vertical-align: middle;
+  }
+
+  /* ACHIEVEMENTS */
+  #achievements { background: var(--navy); max-width: 100%; padding: 6rem 0; }
+  #achievements .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; }
+  #achievements .section-title { color: var(--white); }
+  .achievements-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .achievement-card {
+    background: var(--navy-light);
+    border: 1px solid rgba(201,168,76,0.2);
+    padding: 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .achievement-card:hover { border-color: var(--gold); transform: translateY(-3px); }
+  .achievement-card::before {
+    content: attr(data-num);
+    position: absolute; right: 1rem; top: 0.5rem;
+    font-family: var(--serif);
+    font-size: 5rem;
+    font-weight: 900;
+    color: rgba(201,168,76,0.07);
+    line-height: 1;
+  }
+  .achievement-metric {
+    font-family: var(--serif);
+    font-size: 2rem;
+    color: var(--gold);
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+  }
+  .achievement-desc { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.6; }
+
+  /* EDUCATION */
+  #education { background: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; }
+  .edu-card {
+    background: var(--white);
+    padding: 2rem;
+    border-bottom: 3px solid var(--gold);
+  }
+  .edu-period { font-size: 0.8rem; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .edu-degree { font-family: var(--serif); font-size: 1.1rem; color: var(--navy); font-weight: 700; margin-bottom: 0.4rem; }
+  .edu-institution { font-size: 0.9rem; color: var(--text-muted); }
+
+  /* CONTACT */
+  #contact { background: var(--white); max-width: 100%; padding: 6rem 0; }
+  #contact .inner { max-width: 1100px; margin: 0 auto; padding: 0 3rem; display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start; }
+  .contact-intro { font-size: 1.05rem; color: var(--text-muted); line-height: 1.8; max-width: 440px; }
+  .contact-links { list-style: none; margin-top: 2.5rem; }
+  .contact-links li { margin-bottom: 1rem; }
+  .contact-links a {
+    color: var(--navy);
+    text-decoration: none;
+    font-size: 1rem;
+    display: flex; align-items: center; gap: 0.75rem;
+    transition: color 0.2s;
+  }
+  .contact-links a:hover { color: var(--gold); }
+  .contact-icon {
+    width: 36px; height: 36px;
+    background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+  .contact-form-side { background: var(--cream); padding: 2.5rem; }
+  .contact-form-side h3 { font-family: var(--serif); font-size: 1.4rem; color: var(--navy); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.25rem; }
+  .form-group label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 0.4rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: var(--white);
+    border: 1px solid var(--cream-dark);
+    padding: 0.75rem 1rem;
+    font-family: var(--sans);
+    font-size: 0.95rem;
+    color: var(--text);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-color: var(--gold); }
+  .form-group textarea { resize: vertical; min-height: 110px; }
+  .form-submit {
+    background: var(--navy);
+    color: var(--gold);
+    border: none;
+    padding: 0.9rem 2rem;
+    font-family: var(--sans);
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    cursor: pointer;
+    transition: background 0.2s;
+    width: 100%;
+  }
+  .form-submit:hover { background: var(--navy-light); }
+
+  /* FOOTER */
+  footer {
+    background: var(--navy);
+    padding: 2.5rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-name { font-family: var(--serif); color: var(--gold); font-size: 1rem; }
+  .footer-note { color: rgba(255,255,255,0.35); font-size: 0.8rem; }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-in { opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .fade-in.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .hero { padding: 7rem 1.5rem 4rem; }
+    section, #about .inner, #experience .inner, #achievements .inner, #contact .inner { padding-left: 1.5rem; padding-right: 1.5rem; }
+    #about .inner, #contact .inner { grid-template-columns: 1fr; gap: 3rem; }
+    .skills-grid, .achievements-grid, .edu-grid { grid-template-columns: 1fr; }
+    .about-stats { grid-template-columns: 1fr 1fr; }
+    footer { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo">Kevin Nyaga</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#achievements">Achievements</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <p class="hero-eyebrow">Finance & Strategy Professional — Nairobi, Kenya</p>
+  <h1 class="hero-name">Kevin<br>Munene <span>Nyaga</span></h1>
+  <p class="hero-title">Banking &amp; Finance Specialist &nbsp;·&nbsp; Business Finance Advisor &nbsp;·&nbsp; Relationship Manager</p>
+  <blockquote class="hero-value">
+    Over a decade of turning financial complexity into growth. From scaling asset finance portfolios by 162% to architecting climate-smart finance models, I bridge deep banking expertise with modern analytical thinking — on the ground in Kenya and remotely across the globe.
+  </blockquote>
+  <div class="hero-cta">
+    <a href="#experience" class="btn-primary">See My Work</a>
+    <a href="#contact" class="btn-outline">Get In Touch</a>
+  </div>
+  <div class="hero-scroll">Scroll to explore</div>
+</section>
+
+<!-- ABOUT -->
+<div id="about" style="background: var(--white);">
+  <div class="inner">
+    <div class="about-text fade-in">
+      <p class="section-label">About Me</p>
+      <h2 class="section-title">A finance professional who actually moves the needle</h2>
+      <p>I'm Kevin — a Nairobi-based finance specialist with over <strong>10 years of experience</strong> across commercial banking, SME financing, asset finance, and independent advisory. I've built careers at Stanbic Bank and Sidian Bank, and today I run client engagements through Maxwell & Associates while growing my remote freelancing footprint on Upwork.</p>
+      <p>My edge is the combination of <strong>on-the-ground Kenyan market intuition</strong> with a growing toolkit in data analytics and AI-driven financial modelling. Whether I'm managing a Kshs. 825M vehicle finance portfolio or designing a SACCO investment model, I bring structure, rigour, and genuine commercial instinct to everything I do.</p>
+      <p>Currently completing a <strong>Virtual Assistant & Data Analytics programme with ALX Africa</strong>, sharpening the digital and analytical edge to go with my banking foundations.</p>
+    </div>
+    <div class="about-stats fade-in">
+      <div class="stat-card">
+        <div class="stat-number">10+</div>
+        <div class="stat-label">Years in banking & finance</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">162%</div>
+        <div class="stat-label">Asset finance portfolio growth at Sidian Bank</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">87%</div>
+        <div class="stat-label">Sales growth in trade finance achieved</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-number">15+</div>
+        <div class="stat-label">Branch staff trained weekly</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Core Competencies</p>
+  <h2 class="section-title">What I bring to the table</h2>
+  <div class="skills-grid">
+    <div class="skill-group fade-in">
+      <h3>Banking & Finance</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">SME Lending</span>
+        <span class="skill-tag highlight">Trade Finance</span>
+        <span class="skill-tag highlight">Asset Finance</span>
+        <span class="skill-tag">Credit Appraisal</span>
+        <span class="skill-tag">Relationship Management</span>
+        <span class="skill-tag">Mortgage Finance</span>
+        <span class="skill-tag">Portfolio Risk Management</span>
+        <span class="skill-tag">Bancassurance</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <h3>Analysis & Reporting</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Data Analysis & Visualization</span>
+        <span class="skill-tag highlight">Financial Reporting</span>
+        <span class="skill-tag">Investment Modelling</span>
+        <span class="skill-tag">MIS Dashboards</span>
+        <span class="skill-tag">Bookkeeping & Accounting</span>
+        <span class="skill-tag">Report Writing</span>
+        <span class="skill-tag">Budget vs Actuals Tracking</span>
+      </div>
+    </div>
+    <div class="skill-group fade-in">
+      <h3>Operations & Tools</h3>
+      <div class="skill-tags">
+        <span class="skill-tag highlight">Google Workspace</span>
+        <span class="skill-tag">Calendar & Schedule Management</span>
+        <span class="skill-tag">Client Portfolio Management</span>
+        <span class="skill-tag">Staff Training & Capacity Building</span>
+        <span class="skill-tag">Upwork Freelancing</span>
+        <span class="skill-tag">Problem Solving</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<div id="experience" style="background: var(--white); padding: 6rem 0;">
+  <div class="inner">
+    <p class="section-label">Work Experience</p>
+    <h2 class="section-title">A record built on results</h2>
+    <div class="divider"></div>
+    <div class="timeline">
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Maxwell & Associates</span>
+          <span class="timeline-period">Dec 2018 — Present</span>
+        </div>
+        <div class="timeline-role">Business Finance Advisor</div>
+        <ul class="timeline-achievements">
+          <li>Built and managed a growing client portfolio, designing tailored financial strategies across lending, fixed deposits, and trade finance products.</li>
+          <li>Conducted deep financial reviews that informed lending decisions and improved client positioning with banks and financial institutions. <span class="impact-tag">Advisory</span></li>
+          <li>Negotiated competitive loan and deposit terms on behalf of clients by leveraging strong banking relationships across multiple institutions.</li>
+          <li>Monitored evolving client needs with a multi-stakeholder approach — coordinating with bankers, solicitors, and valuers to deliver seamless outcomes.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Sidian Bank Ltd</span>
+          <span class="timeline-period">Oct 2017 — Dec 2018</span>
+        </div>
+        <div class="timeline-role">Relationship Manager — SME Banking</div>
+        <ul class="timeline-achievements">
+          <li>Grew trade finance and lending sales by <strong>87%</strong> by identifying high-potential SME growth corridors in the portfolio. <span class="impact-tag">+87% Sales</span></li>
+          <li>Trained 15 branch staff weekly on trade finance, mortgages, and vehicle finance — boosting branch efficiency by an estimated 30%.</li>
+          <li>Appraised SME credit applications above Kshs. 5M, maintaining a 15% default rate — within acceptable risk thresholds throughout tenure.</li>
+          <li>Proactively reduced Loan Portfolio at Risk (PAR) by 20%, keeping it below the 15% benchmark via early intervention and continuous monitoring.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Sidian Bank Ltd</span>
+          <span class="timeline-period">Aug 2016 — Oct 2017</span>
+        </div>
+        <div class="timeline-role">Relationship Manager — Asset Finance</div>
+        <ul class="timeline-achievements">
+          <li>Drove the Vehicle & Asset Finance portfolio from Kshs. 315M to Kshs. 825M within 8 months — a <strong>162% growth</strong> that redefined the division's trajectory. <span class="impact-tag">162% Growth</span></li>
+          <li>Led the launch of a Bancassurance team as part of an Insurance Premium Finance realignment — capturing the full motor insurance finance opportunity.</li>
+          <li>Cross-sold banking products strategically by coordinating across functions, and converted loan liquidation moments into new financing opportunities.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Stanbic Bank Ltd</span>
+          <span class="timeline-period">Apr 2013 — Jul 2016</span>
+        </div>
+        <div class="timeline-role">Business Development Officer — Vehicle & Asset Finance</div>
+        <ul class="timeline-achievements">
+          <li>Grew the Vehicle & Asset Finance portfolio by 15% through a combination of new client acquisition, repeat business, and cold-call conversion.</li>
+          <li>Played a central role in driving a combined <strong>18% growth</strong> in interest and non-interest income across 2014–2016. <span class="impact-tag">+18% Revenue</span></li>
+          <li>Built and nurtured gatekeeper relationships at motor dealerships and insurance companies to maximise drawdowns and market share.</li>
+          <li>Produced and presented periodic performance reports to track departmental progress against targets.</li>
+        </ul>
+      </div>
+
+      <div class="timeline-item fade-in">
+        <div class="timeline-dot"></div>
+        <div class="timeline-meta">
+          <span class="timeline-company">Stanbic Bank Ltd</span>
+          <span class="timeline-period">Nov 2013 — Dec 2014</span>
+        </div>
+        <div class="timeline-role">MIS Officer — Vehicle & Asset Finance</div>
+        <ul class="timeline-achievements">
+          <li>Owned daily extraction, analysis, and reporting on departmental performance — producing dashboards tracking targets vs actuals in real time.</li>
+          <li>Delivered monthly performance presentations using detailed dashboard decks that informed senior management decisions.</li>
+          <li>Collected and synthesised industry data to provide competitive intelligence on the asset finance market.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- KEY ACHIEVEMENTS -->
+<div id="achievements" style="background: var(--navy); padding: 6rem 0;">
+  <div class="inner">
+    <p class="section-label" style="color: var(--gold);">Impact at a Glance</p>
+    <h2 class="section-title" style="color: var(--white);">Headline achievements</h2>
+    <div class="achievements-grid">
+      <div class="achievement-card fade-in" data-num="01">
+        <div class="achievement-metric">162%</div>
+        <div class="achievement-desc">Vehicle & Asset Finance portfolio growth at Sidian Bank — from Kshs. 315M to Kshs. 825M in just 8 months</div>
+      </div>
+      <div class="achievement-card fade-in" data-num="02">
+        <div class="achievement-metric">87%</div>
+        <div class="achievement-desc">Sales growth in trade finance & lending products at Sidian Bank SME division, identifying untapped high-potential segments</div>
+      </div>
+      <div class="achievement-card fade-in" data-num="03">
+        <div class="achievement-metric">−20%</div>
+        <div class="achievement-desc">Reduction in Loan Portfolio at Risk (PAR) through proactive monitoring and early client intervention strategies</div>
+      </div>
+      <div class="achievement-card fade-in" data-num="04">
+        <div class="achievement-metric">30%</div>
+        <div class="achievement-desc">Efficiency boost across Sidian Bank branch network through structured weekly training programmes for 15+ staff</div>
+      </div>
+      <div class="achievement-card fade-in" data-num="05">
+        <div class="achievement-metric">18%</div>
+        <div class="achievement-desc">Combined interest & non-interest income growth driven at Stanbic Bank's Vehicle & Asset Finance department (2014–2016)</div>
+      </div>
+      <div class="achievement-card fade-in" data-num="06">
+        <div class="achievement-metric">10+</div>
+        <div class="achievement-desc">Years delivering results across commercial banking, SME finance, advisory, and AI-assisted financial modelling for Kenyan clients</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Education & Certifications</p>
+  <h2 class="section-title">Academic & professional foundations</h2>
+  <div class="edu-grid">
+    <div class="edu-card fade-in">
+      <div class="edu-period">Feb 2026 — Ongoing</div>
+      <div class="edu-degree">Virtual Assistant & Data Analytics</div>
+      <div class="edu-institution">ALX Africa (Virtual)</div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-period">Jan 2006 — Aug 2012</div>
+      <div class="edu-degree">BSc International Business Administration</div>
+      <div class="edu-institution">United States International University, Kenya<br><em style="font-size:0.85rem; color: #888;">Finance &amp; Entrepreneurship Major</em></div>
+    </div>
+    <div class="edu-card fade-in">
+      <div class="edu-period">Jul 2003 — Dec 2004</div>
+      <div class="edu-degree">Certificate in Banking & Financial Services</div>
+      <div class="edu-institution">Kenya School of Monetary Studies, Nairobi</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div id="contact" style="background: var(--white); padding: 6rem 0;">
+  <div class="inner">
+    <div class="fade-in">
+      <p class="section-label">Contact</p>
+      <h2 class="section-title">Let's talk</h2>
+      <p class="contact-intro">Whether you're looking for a sharp finance professional, a remote business analyst, or a financial advisor — I'd love to hear from you.</p>
+      <ul class="contact-links">
+        <li>
+          <a href="mailto:k21nyaga@gmail.com">
+            <span class="contact-icon">✉</span>
+            k21nyaga@gmail.com
+          </a>
+        </li>
+        <li>
+          <a href="tel:+254723420495">
+            <span class="contact-icon">☎</span>
+            +254 723 420 495
+          </a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com/in/kevinnyaga" target="_blank" rel="noopener">
+            <span class="contact-icon">in</span>
+            linkedin.com/in/kevinnyaga
+          </a>
+        </li>
+        <li>
+          <a href="https://www.upwork.com/freelancers/~0190a3298f455cd909" target="_blank" rel="noopener">
+            <span class="contact-icon">↗</span>
+            Upwork Portfolio
+          </a>
+        </li>
+      </ul>
+    </div>
+    <div class="contact-form-side fade-in">
+      <h3>Send a message</h3>
+      <div class="form-group">
+        <label>Your name</label>
+        <input type="text" placeholder="Jane Wanjiru">
+      </div>
+      <div class="form-group">
+        <label>Email address</label>
+        <input type="email" placeholder="jane@company.co.ke">
+      </div>
+      <div class="form-group">
+        <label>Message</label>
+        <textarea placeholder="Tell me about the opportunity or project..."></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thanks for your message! Kevin will be in touch shortly.')">Send Message →</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="footer-name">Kevin Munene Nyaga</span>
+  <span class="footer-note">Finance & Strategy Professional · Nairobi, Kenya · k21nyaga@gmail.com</span>
+</footer>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
